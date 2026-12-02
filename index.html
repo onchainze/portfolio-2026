@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jose Guerra — Designer</title>
+  <meta name="description" content="Catalogued works of design by Jose Guerra.">
+  <script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t){r.dataset.theme=t;if(t==="random"){var c=JSON.parse(localStorage.getItem("theme-colors"));for(var k in c)r.style.setProperty("--"+k,c[k])}}}catch(e){}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Loader: counts up to the total number of images -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-count"><span id="loader-n">0%</span></div>
+    <div class="loader-label">Loading</div>
+  </div>
+
+  <header class="top">
+    <a href="#" class="name" data-view="grid" id="site-name"></a>
+    <nav class="nav">
+      <button data-view="grid" class="is-active">Overview</button>
+      <button data-view="index">Index</button>
+      <button data-view="info">Info</button>
+    </nav>
+    <button class="zoom" id="zoom" aria-label="Change thumbnail size" title="Change thumbnail size"></button>
+  </header>
+
+  <main>
+    <section id="view-grid" class="view grid is-active" aria-label="Overview"></section>
+
+    <section id="view-index" class="view index" aria-label="Index">
+      <div class="index-row index-head">
+        <span>No.</span><span>Project</span><span>Type</span><span>Year</span><span>Images</span>
+      </div>
+      <div id="index-rows"></div>
+      <div id="index-preview" aria-hidden="true"></div>
+    </section>
+
+    <section id="view-info" class="view info" aria-label="Info">
+      <p class="bio" id="bio"></p>
+      <div class="info-cols">
+        <div><h2>Contact</h2><ul id="contact"></ul></div>
+        <div><h2>Selected clients</h2><ul id="clients"></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="theme" role="group" aria-label="Colour scheme">
+      <button data-theme-set="light" aria-pressed="false">Light</button>
+      <span>/</span>
+      <button data-theme-set="dark" aria-pressed="false">Dark</button>
+      <span>/</span>
+      <button data-theme-set="random" aria-pressed="false" title="Generate a random colour scheme">Random</button>
+    </div>
+    <span id="clock"></span>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" hidden>
+    <div class="lb-top">
+      <span id="lb-title"></span>
+      <span id="lb-pos"></span>
+      <button id="lb-close">Close</button>
+    </div>
+    <div class="lb-stage">
+      <div id="lb-media"></div>
+      <div id="lb-cursor" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+      </div>
+      <section id="lb-more" aria-label="About this project" hidden>
+        <div class="more-text" id="more-text"></div>
+        <dl class="more-meta" id="more-meta"></dl>
+      </section>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-desc">
+        <span id="lb-text"></span>
+        <button id="lb-plus" aria-expanded="false" aria-controls="lb-more" aria-label="More about this project" title="More about this project">
+          <svg viewBox="0 0 10 10"><path d="M1 5h8M5 1v8"/></svg>
+        </button>
+      </div>
+      <span><button id="lb-prev">Prev</button> / <button id="lb-next">Next</button></span>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
